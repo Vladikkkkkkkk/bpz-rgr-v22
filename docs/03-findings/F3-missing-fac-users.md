@@ -48,8 +48,7 @@ HTTP 200 на створення користувача від імені не-�
 
 ## Докази
 
-> 🖼️ **Слот Д1.** Відповідь сервісу `access-control/users` з переліком і `admin:true`.
-> Файл: `evidence/F3/F3-users-dump.png`.
+Запит і відповідь сервера: `evidence/F3/F3-users-dump.txt`.
 
 ## Усунення
 

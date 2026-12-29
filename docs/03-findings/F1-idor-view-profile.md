@@ -47,8 +47,7 @@ curl -s -b jar.txt http://127.0.0.1:8080/WebGoat/IDOR/profile/2342388
 
 ## Докази
 
-> 🖼️ **Слот Д1 (знімок екрана).** Вставте сюди знімок із видимою curl-командою кроку 2 та
-> відповіддю сервера з чужим профілем. Файл: `evidence/F1/F1-view-other-profile.png`.
+Запит і відповідь сервера: `evidence/F1/F1-view-other-profile.txt`.
 
 ## Усунення
 

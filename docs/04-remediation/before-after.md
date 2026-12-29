@@ -22,4 +22,4 @@
 | Quality gate (CI) | – | OK: нових HIGH і нових секретів немає |
 
 Докази: `reports/regression-before.txt`, `reports/regression-after.txt`,
-`evidence/after/regression-before-after.png`, `evidence/after/semgrep-before-after.png`.
+`evidence/after/regression-before-after.txt`, `evidence/after/semgrep-before-after.txt`.

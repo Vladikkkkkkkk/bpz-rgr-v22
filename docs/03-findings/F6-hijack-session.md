@@ -33,8 +33,7 @@ curl -s --cookie "hijack_cookie=<екстрапольований_id>" \
 
 ## Докази
 
-> 🖼️ **Слот Д1.** Послідовність зібраних ідентифікаторів + успішний запит із підробленим
-> cookie. Файл: `evidence/F6/F6-session-hijack.png`.
+Запит і відповідь сервера: `evidence/F6/F6-session-hijack.txt`.
 
 ## Усунення
 

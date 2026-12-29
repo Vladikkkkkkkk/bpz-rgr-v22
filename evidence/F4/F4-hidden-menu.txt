@@ -1,0 +1,11 @@
+$ curl -s -b jar.txt -X POST \
+      -d 'hiddenMenu1=Users&hiddenMenu2=Config' \
+      http://127.0.0.1:18080/WebGoat/access-control/hidden-menu
+{
+  "lessonCompleted" : true,
+  "feedback" : "Correct! And not hard to find are they?!?",
+  "assignment" : "MissingFunctionACHiddenMenus"
+}
+
+# пункти адмін-меню були лише приховані CSS/JS на клієнті –
+# сервер прийняв звернення без жодної перевірки ролі (CWE-602)

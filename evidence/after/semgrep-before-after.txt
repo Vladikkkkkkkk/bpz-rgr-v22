@@ -1,0 +1,16 @@
+$ semgrep --config ci/semgrep/access-control.yml target/WebGoat/src/main   # ДО
+  rgr.idor.pathvariable-no-authz   IDORViewOtherProfile.java:53
+  rgr.idor.pathvariable-no-authz   IDOREditOtherProfile.java:53
+  rgr.weak-hash-static-salt        DisplayUser.java:55
+Ran 3 rules on 21 files: 3 findings.
+
+$ semgrep --config ci/semgrep/access-control.yml target/WebGoat-fixed/src/main  # ПІСЛЯ
+  rgr.idor.pathvariable-no-authz   IDOREditOtherProfile.java:53  (FP*)
+  rgr.idor.pathvariable-no-authz   IDORViewOtherProfile.java:53  (FP*)
+Ran 3 rules on 21 files: 2 findings.
+
+# rgr.weak-hash-static-salt: 1 -> 0 (ціль справді усунена)
+# rgr.idor.*: 2 -> 2 (*) – синтаксичне правило очікує виклик
+#   .hasPermission(...); фактична перевірка (userId.equals(auth))
+#   є безпечною, але іншої форми. Підтверджено ручним ревʼю коду
+#   і regression-запитами нижче. Обмеження SAST – задокументовано.
