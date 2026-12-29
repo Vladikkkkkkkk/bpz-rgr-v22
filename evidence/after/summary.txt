@@ -1,0 +1,23 @@
+Регресія (той самий сценарій атаки проти ПАТЧЕНОЇ збірки):
+
+F1 GET /IDOR/profile/2342388 (чужий userId)
+  before: 200, повертає профіль Buffalo Bill
+  after : 200, lessonCompleted=false, "Try again... (close2)" — чужий профіль не видається
+
+F2 PUT /IDOR/profile/2342388 {"role":1,"color":"red",...}
+  before: 200, профіль Buffalo Bill змінено, роль=1
+  after : 200, lessonCompleted=false, "...we want to do this to Buffalo Bill's profile" — зміну відхилено
+
+F3 GET /access-control/users (без ролі admin)
+  before: 200, повний дамп користувачів з admin:true/false та хешами
+  after : 403 Forbidden
+
+F5 POST /access-control/user-hash-fix з офлайн-відтвореним хешем
+  (hash = SHA256(password+"DeliberatelyInsecure1235"+"Jerry"), base64)
+  before: 200, lessonCompleted=true — підроблений адмін-хеш прийнято
+  after : 200, lessonCompleted=false — старий офлайн-відтворений хеш більше НЕ підходить,
+          бо BCrypt(work=12) генерує випадкову сіль і недетермінований хеш щоразу
+
+F6 5x POST /HijackSession/login, аналіз hijack_cookie
+  before: 1027604413692155081-1797546295313, ...082-...338, ...084-...359 (лічильник+час, передбачувано)
+  after : dilpaZzAQXH8QnGLixarhw, vUniFD7dl4mwhdBNCZwRow, ... (SecureRandom, 128 біт, невідновлювано)

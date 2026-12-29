@@ -1,0 +1,19 @@
+title = "gitleaks config — РГР варіант 22 (WebGoat)"
+
+# Беремо вбудований набір правил gitleaks як основу
+[extend]
+useDefault = true
+
+# Навчальні/тестові значення в ресурсах уроків WebGoat не є бойовими секретами.
+# Allowlist прибирає шум, щоб не роздмухувати хибнопозитивні у звіті.
+[allowlist]
+description = "Навчальні ресурси WebGoat (не секрети)"
+paths = [
+  '''.*/src/main/resources/lessons/.*''',
+  '''.*/src/test/.*''',
+  '''.*/webgoat-.*\.properties''',
+]
+regexes = [
+  '''(?i)webgoat''',
+  '''(?i)example|dummy|changeme|test[_-]?key''',
+]

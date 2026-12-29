@@ -1,0 +1,53 @@
+# Команди аудиту РГР (варіант 22). Передбачають, що код цілі лежить у target/WebGoat.
+include .env
+export
+
+TARGET := target/WebGoat
+REPORTS := reports
+
+.PHONY: live-test up down sast sca secrets scan sbom test gate clean
+
+up:            ## Розгорнути ізольований стенд
+	docker compose up -d
+	@echo "WebGoat: http://127.0.0.1:$(WEBGOAT_PORT)/WebGoat"
+
+down:          ## Зупинити стенд
+	docker compose down
+
+$(REPORTS):
+	mkdir -p $(REPORTS)
+
+sast: $(REPORTS) ## Статичний аналіз (Semgrep) з власними правилами контролю доступу
+	semgrep --config ci/semgrep/access-control.yml --config p/java --config p/owasp-top-ten \
+	        --sarif --output $(REPORTS)/semgrep.sarif $(TARGET)/src || true
+	semgrep --config ci/semgrep/access-control.yml --config p/java \
+	        --json --output $(REPORTS)/semgrep.json $(TARGET)/src || true
+
+sca: $(REPORTS)  ## Аналіз складу ПЗ (OWASP Dependency-Check)
+	cd $(TARGET) && mvn -q org.owasp:dependency-check-maven:check \
+	        -DfailBuildOnCVSS=11 -Dformats=HTML,JSON \
+	        -DoutputDirectory=../../$(REPORTS)/dependency-check || true
+
+secrets: $(REPORTS) ## Сканування секретів (gitleaks)
+	gitleaks detect --source $(TARGET) --config ci/gitleaks.toml \
+	        --report-format sarif --report-path $(REPORTS)/gitleaks.sarif --no-git || true
+
+scan: sast sca secrets ## Повний автоматизований аналіз
+
+sbom: $(REPORTS)  ## Згенерувати CycloneDX SBOM
+	cd $(TARGET) && mvn -q org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom \
+	        -DoutputFormat=json -DoutputName=../../$(REPORTS)/sbom && \
+	        cp ../../$(REPORTS)/sbom.json ../../sbom/sbom.json || true
+
+test:          ## Регресійні тести виправлень (копіюються у дерево цілі)
+	bash tests/run-regression.sh
+
+gate:          ## Критерій проходження конвеєра
+	python3 ci/gate.py --reports $(REPORTS)
+
+clean:
+	rm -rf $(REPORTS)
+
+live-test:     ## Живий регресійний тест F1-F6 (потрібні запущені стенди на 18080/28080)
+	python3 tests/live/regression_live.py http://127.0.0.1:18080 vulnerable
+	python3 tests/live/regression_live.py http://127.0.0.1:28080 fixed

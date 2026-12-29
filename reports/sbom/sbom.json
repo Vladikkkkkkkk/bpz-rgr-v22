@@ -1,0 +1,1119 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-29T00:16:33.859501Z",
+  "component": {
+   "type": "application",
+   "name": "webgoat",
+   "version": "2023.8"
+  },
+  "tools": [
+   {
+    "name": "rgr-v22 jar-inventory script"
+   }
+  ]
+ },
+ "components": [
+  {
+   "type": "library",
+   "name": "HdrHistogram",
+   "version": "2.1.12",
+   "purl": "pkg:maven/HdrHistogram@2.1.12",
+   "bom-ref": "HdrHistogram-2.1.12.jar"
+  },
+  {
+   "type": "library",
+   "name": "HikariCP",
+   "version": "5.0.1",
+   "purl": "pkg:maven/HikariCP@5.0.1",
+   "bom-ref": "HikariCP-5.0.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "LatencyUtils",
+   "version": "2.0.3",
+   "purl": "pkg:maven/LatencyUtils@2.0.3",
+   "bom-ref": "LatencyUtils-2.0.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "accessors-smart",
+   "version": "2.4.11",
+   "purl": "pkg:maven/accessors-smart@2.4.11",
+   "bom-ref": "accessors-smart-2.4.11.jar"
+  },
+  {
+   "type": "library",
+   "name": "android-json",
+   "version": "0.0.20131108.vaadin1",
+   "purl": "pkg:maven/android-json@0.0.20131108.vaadin1",
+   "bom-ref": "android-json-0.0.20131108.vaadin1.jar"
+  },
+  {
+   "type": "library",
+   "name": "angus-activation",
+   "version": "2.0.1",
+   "purl": "pkg:maven/angus-activation@2.0.1",
+   "bom-ref": "angus-activation-2.0.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "antlr4-runtime",
+   "version": "4.10.1",
+   "purl": "pkg:maven/antlr4-runtime@4.10.1",
+   "bom-ref": "antlr4-runtime-4.10.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "asciidoctorj",
+   "version": "2.5.10",
+   "purl": "pkg:maven/asciidoctorj@2.5.10",
+   "bom-ref": "asciidoctorj-2.5.10.jar"
+  },
+  {
+   "type": "library",
+   "name": "asciidoctorj-api",
+   "version": "2.5.10",
+   "purl": "pkg:maven/asciidoctorj-api@2.5.10",
+   "bom-ref": "asciidoctorj-api-2.5.10.jar"
+  },
+  {
+   "type": "library",
+   "name": "asm",
+   "version": "9.5",
+   "purl": "pkg:maven/asm@9.5",
+   "bom-ref": "asm-9.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "asm-analysis",
+   "version": "9.2",
+   "purl": "pkg:maven/asm-analysis@9.2",
+   "bom-ref": "asm-analysis-9.2.jar"
+  },
+  {
+   "type": "library",
+   "name": "asm-commons",
+   "version": "9.2",
+   "purl": "pkg:maven/asm-commons@9.2",
+   "bom-ref": "asm-commons-9.2.jar"
+  },
+  {
+   "type": "library",
+   "name": "asm-tree",
+   "version": "9.2",
+   "purl": "pkg:maven/asm-tree@9.2",
+   "bom-ref": "asm-tree-9.2.jar"
+  },
+  {
+   "type": "library",
+   "name": "asm-util",
+   "version": "9.2",
+   "purl": "pkg:maven/asm-util@9.2",
+   "bom-ref": "asm-util-9.2.jar"
+  },
+  {
+   "type": "library",
+   "name": "aspectjweaver",
+   "version": "1.9.20",
+   "purl": "pkg:maven/aspectjweaver@1.9.20",
+   "bom-ref": "aspectjweaver-1.9.20.jar"
+  },
+  {
+   "type": "library",
+   "name": "attoparser",
+   "version": "2.0.6.RELEASE",
+   "purl": "pkg:maven/attoparser@2.0.6.RELEASE",
+   "bom-ref": "attoparser-2.0.6.RELEASE.jar"
+  },
+  {
+   "type": "library",
+   "name": "backport9",
+   "version": "1.13",
+   "purl": "pkg:maven/backport9@1.13",
+   "bom-ref": "backport9-1.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "bootstrap",
+   "version": "5.3.1",
+   "purl": "pkg:maven/bootstrap@5.3.1",
+   "bom-ref": "bootstrap-5.3.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "byte-buddy",
+   "version": "1.14.9",
+   "purl": "pkg:maven/byte-buddy@1.14.9",
+   "bom-ref": "byte-buddy-1.14.9.jar"
+  },
+  {
+   "type": "library",
+   "name": "cglib-nodep",
+   "version": "3.3.0",
+   "purl": "pkg:maven/cglib-nodep@3.3.0",
+   "bom-ref": "cglib-nodep-3.3.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "checker-qual",
+   "version": "3.37.0",
+   "purl": "pkg:maven/checker-qual@3.37.0",
+   "bom-ref": "checker-qual-3.37.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "classgraph",
+   "version": "4.8.149",
+   "purl": "pkg:maven/classgraph@4.8.149",
+   "bom-ref": "classgraph-4.8.149.jar"
+  },
+  {
+   "type": "library",
+   "name": "classmate",
+   "version": "1.5.1",
+   "purl": "pkg:maven/classmate@1.5.1",
+   "bom-ref": "classmate-1.5.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "com.sun.xml.bind-jaxb-core",
+   "version": "4.0.3",
+   "purl": "pkg:maven/com.sun.xml.bind-jaxb-core@4.0.3",
+   "bom-ref": "com.sun.xml.bind-jaxb-core-4.0.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "commons-exec",
+   "version": "1.3",
+   "purl": "pkg:maven/commons-exec@1.3",
+   "bom-ref": "commons-exec-1.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "commons-io",
+   "version": "2.15.1",
+   "purl": "pkg:maven/commons-io@2.15.1",
+   "bom-ref": "commons-io-2.15.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "commons-lang3",
+   "version": "3.12.0",
+   "purl": "pkg:maven/commons-lang3@3.12.0",
+   "bom-ref": "commons-lang3-3.12.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "commons-text",
+   "version": "1.10.0",
+   "purl": "pkg:maven/commons-text@1.10.0",
+   "bom-ref": "commons-text-1.10.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "content-type",
+   "version": "2.2",
+   "purl": "pkg:maven/content-type@2.2",
+   "bom-ref": "content-type-2.2.jar"
+  },
+  {
+   "type": "library",
+   "name": "dirgra",
+   "version": "0.3",
+   "purl": "pkg:maven/dirgra@0.3",
+   "bom-ref": "dirgra-0.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "error_prone_annotations",
+   "version": "2.21.1",
+   "purl": "pkg:maven/error_prone_annotations@2.21.1",
+   "bom-ref": "error_prone_annotations-2.21.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "failureaccess",
+   "version": "1.0.1",
+   "purl": "pkg:maven/failureaccess@1.0.1",
+   "bom-ref": "failureaccess-1.0.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "flyway-core",
+   "version": "9.16.3",
+   "purl": "pkg:maven/flyway-core@9.16.3",
+   "bom-ref": "flyway-core-9.16.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "guava",
+   "version": "32.1.3-jre",
+   "purl": "pkg:maven/guava@32.1.3-jre",
+   "bom-ref": "guava-32.1.3-jre.jar"
+  },
+  {
+   "type": "library",
+   "name": "hibernate-commons-annotations",
+   "version": "6.0.6.Final",
+   "purl": "pkg:maven/hibernate-commons-annotations@6.0.6.Final",
+   "bom-ref": "hibernate-commons-annotations-6.0.6.Final.jar"
+  },
+  {
+   "type": "library",
+   "name": "hibernate-core",
+   "version": "6.2.13.Final",
+   "purl": "pkg:maven/hibernate-core@6.2.13.Final",
+   "bom-ref": "hibernate-core-6.2.13.Final.jar"
+  },
+  {
+   "type": "library",
+   "name": "hibernate-validator",
+   "version": "8.0.1.Final",
+   "purl": "pkg:maven/hibernate-validator@8.0.1.Final",
+   "bom-ref": "hibernate-validator-8.0.1.Final.jar"
+  },
+  {
+   "type": "library",
+   "name": "hsqldb",
+   "version": "2.7.2",
+   "purl": "pkg:maven/hsqldb@2.7.2",
+   "bom-ref": "hsqldb-2.7.2.jar"
+  },
+  {
+   "type": "library",
+   "name": "invokebinder",
+   "version": "1.13",
+   "purl": "pkg:maven/invokebinder@1.13",
+   "bom-ref": "invokebinder-1.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "istack-commons-runtime",
+   "version": "4.1.2",
+   "purl": "pkg:maven/istack-commons-runtime@4.1.2",
+   "bom-ref": "istack-commons-runtime-4.1.2.jar"
+  },
+  {
+   "type": "library",
+   "name": "j2objc-annotations",
+   "version": "2.8",
+   "purl": "pkg:maven/j2objc-annotations@2.8",
+   "bom-ref": "j2objc-annotations-2.8.jar"
+  },
+  {
+   "type": "library",
+   "name": "jackson-annotations",
+   "version": "2.15.3",
+   "purl": "pkg:maven/jackson-annotations@2.15.3",
+   "bom-ref": "jackson-annotations-2.15.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "jackson-core",
+   "version": "2.15.3",
+   "purl": "pkg:maven/jackson-core@2.15.3",
+   "bom-ref": "jackson-core-2.15.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "jackson-databind",
+   "version": "2.15.3",
+   "purl": "pkg:maven/jackson-databind@2.15.3",
+   "bom-ref": "jackson-databind-2.15.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "jackson-dataformat-toml",
+   "version": "2.15.3",
+   "purl": "pkg:maven/jackson-dataformat-toml@2.15.3",
+   "bom-ref": "jackson-dataformat-toml-2.15.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "jackson-datatype-jdk8",
+   "version": "2.15.3",
+   "purl": "pkg:maven/jackson-datatype-jdk8@2.15.3",
+   "bom-ref": "jackson-datatype-jdk8-2.15.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "jackson-datatype-jsr310",
+   "version": "2.15.3",
+   "purl": "pkg:maven/jackson-datatype-jsr310@2.15.3",
+   "bom-ref": "jackson-datatype-jsr310-2.15.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "jackson-module-parameter-names",
+   "version": "2.15.3",
+   "purl": "pkg:maven/jackson-module-parameter-names@2.15.3",
+   "bom-ref": "jackson-module-parameter-names-2.15.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "jakarta.activation-api",
+   "version": "2.1.2",
+   "purl": "pkg:maven/jakarta.activation-api@2.1.2",
+   "bom-ref": "jakarta.activation-api-2.1.2.jar"
+  },
+  {
+   "type": "library",
+   "name": "jakarta.annotation-api",
+   "version": "2.1.1",
+   "purl": "pkg:maven/jakarta.annotation-api@2.1.1",
+   "bom-ref": "jakarta.annotation-api-2.1.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "jakarta.inject-api",
+   "version": "2.0.1",
+   "purl": "pkg:maven/jakarta.inject-api@2.0.1",
+   "bom-ref": "jakarta.inject-api-2.0.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "jakarta.persistence-api",
+   "version": "3.1.0",
+   "purl": "pkg:maven/jakarta.persistence-api@3.1.0",
+   "bom-ref": "jakarta.persistence-api-3.1.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "jakarta.servlet-api",
+   "version": "6.0.0",
+   "purl": "pkg:maven/jakarta.servlet-api@6.0.0",
+   "bom-ref": "jakarta.servlet-api-6.0.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "jakarta.transaction-api",
+   "version": "2.0.1",
+   "purl": "pkg:maven/jakarta.transaction-api@2.0.1",
+   "bom-ref": "jakarta.transaction-api-2.0.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "jakarta.validation-api",
+   "version": "3.0.2",
+   "purl": "pkg:maven/jakarta.validation-api@3.0.2",
+   "bom-ref": "jakarta.validation-api-3.0.2.jar"
+  },
+  {
+   "type": "library",
+   "name": "jakarta.websocket-api",
+   "version": "2.1.1",
+   "purl": "pkg:maven/jakarta.websocket-api@2.1.1",
+   "bom-ref": "jakarta.websocket-api-2.1.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "jakarta.websocket-client-api",
+   "version": "2.1.1",
+   "purl": "pkg:maven/jakarta.websocket-client-api@2.1.1",
+   "bom-ref": "jakarta.websocket-client-api-2.1.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "jakarta.xml.bind-api",
+   "version": "4.0.1",
+   "purl": "pkg:maven/jakarta.xml.bind-api@4.0.1",
+   "bom-ref": "jakarta.xml.bind-api-4.0.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "jandex",
+   "version": "3.0.5",
+   "purl": "pkg:maven/jandex@3.0.5",
+   "bom-ref": "jandex-3.0.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "java-jwt",
+   "version": "4.4.0",
+   "purl": "pkg:maven/java-jwt@4.4.0",
+   "bom-ref": "java-jwt-4.4.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "javax.activation-api",
+   "version": "1.2.0",
+   "purl": "pkg:maven/javax.activation-api@1.2.0",
+   "bom-ref": "javax.activation-api-1.2.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "jaxb-api",
+   "version": "2.3.1",
+   "purl": "pkg:maven/jaxb-api@2.3.1",
+   "bom-ref": "jaxb-api-2.3.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "jaxb-impl",
+   "version": "4.0.3",
+   "purl": "pkg:maven/jaxb-impl@4.0.3",
+   "bom-ref": "jaxb-impl-4.0.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "jaxb-runtime",
+   "version": "4.0.3",
+   "purl": "pkg:maven/jaxb-runtime@4.0.3",
+   "bom-ref": "jaxb-runtime-4.0.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "jboss-logging",
+   "version": "3.5.3.Final",
+   "purl": "pkg:maven/jboss-logging@3.5.3.Final",
+   "bom-ref": "jboss-logging-3.5.3.Final.jar"
+  },
+  {
+   "type": "library",
+   "name": "jboss-threads",
+   "version": "3.5.0.Final",
+   "purl": "pkg:maven/jboss-threads@3.5.0.Final",
+   "bom-ref": "jboss-threads-3.5.0.Final.jar"
+  },
+  {
+   "type": "library",
+   "name": "jcip-annotations",
+   "version": "1.0-1",
+   "purl": "pkg:maven/jcip-annotations@1.0-1",
+   "bom-ref": "jcip-annotations-1.0-1.jar"
+  },
+  {
+   "type": "library",
+   "name": "jcodings",
+   "version": "1.0.58",
+   "purl": "pkg:maven/jcodings@1.0.58",
+   "bom-ref": "jcodings-1.0.58.jar"
+  },
+  {
+   "type": "library",
+   "name": "jcommander",
+   "version": "1.82",
+   "purl": "pkg:maven/jcommander@1.82",
+   "bom-ref": "jcommander-1.82.jar"
+  },
+  {
+   "type": "library",
+   "name": "jffi",
+   "version": "1.3.11-native",
+   "purl": "pkg:maven/jffi@1.3.11-native",
+   "bom-ref": "jffi-1.3.11-native.jar"
+  },
+  {
+   "type": "library",
+   "name": "jffi",
+   "version": "1.3.11",
+   "purl": "pkg:maven/jffi@1.3.11",
+   "bom-ref": "jffi-1.3.11.jar"
+  },
+  {
+   "type": "library",
+   "name": "jitescript",
+   "version": "0.4.1",
+   "purl": "pkg:maven/jitescript@0.4.1",
+   "bom-ref": "jitescript-0.4.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "jjwt",
+   "version": "0.9.1",
+   "purl": "pkg:maven/jjwt@0.9.1",
+   "bom-ref": "jjwt-0.9.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "jnr-a64asm",
+   "version": "1.0.0",
+   "purl": "pkg:maven/jnr-a64asm@1.0.0",
+   "bom-ref": "jnr-a64asm-1.0.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "jnr-constants",
+   "version": "0.10.4",
+   "purl": "pkg:maven/jnr-constants@0.10.4",
+   "bom-ref": "jnr-constants-0.10.4.jar"
+  },
+  {
+   "type": "library",
+   "name": "jnr-enxio",
+   "version": "0.32.15",
+   "purl": "pkg:maven/jnr-enxio@0.32.15",
+   "bom-ref": "jnr-enxio-0.32.15.jar"
+  },
+  {
+   "type": "library",
+   "name": "jnr-ffi",
+   "version": "2.2.14",
+   "purl": "pkg:maven/jnr-ffi@2.2.14",
+   "bom-ref": "jnr-ffi-2.2.14.jar"
+  },
+  {
+   "type": "library",
+   "name": "jnr-netdb",
+   "version": "1.2.0",
+   "purl": "pkg:maven/jnr-netdb@1.2.0",
+   "bom-ref": "jnr-netdb-1.2.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "jnr-posix",
+   "version": "3.1.17",
+   "purl": "pkg:maven/jnr-posix@3.1.17",
+   "bom-ref": "jnr-posix-3.1.17.jar"
+  },
+  {
+   "type": "library",
+   "name": "jnr-unixsocket",
+   "version": "0.38.20",
+   "purl": "pkg:maven/jnr-unixsocket@0.38.20",
+   "bom-ref": "jnr-unixsocket-0.38.20.jar"
+  },
+  {
+   "type": "library",
+   "name": "jnr-x86asm",
+   "version": "1.0.2",
+   "purl": "pkg:maven/jnr-x86asm@1.0.2",
+   "bom-ref": "jnr-x86asm-1.0.2.jar"
+  },
+  {
+   "type": "library",
+   "name": "joda-time",
+   "version": "2.12.5",
+   "purl": "pkg:maven/joda-time@2.12.5",
+   "bom-ref": "joda-time-2.12.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "joni",
+   "version": "2.2.1",
+   "purl": "pkg:maven/joni@2.2.1",
+   "bom-ref": "joni-2.2.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "jose4j",
+   "version": "0.9.3",
+   "purl": "pkg:maven/jose4j@0.9.3",
+   "bom-ref": "jose4j-0.9.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "jquery",
+   "version": "3.7.0",
+   "purl": "pkg:maven/jquery@3.7.0",
+   "bom-ref": "jquery-3.7.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "jruby",
+   "version": "9.4.3.0",
+   "purl": "pkg:maven/jruby@9.4.3.0",
+   "bom-ref": "jruby-9.4.3.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "jruby-base",
+   "version": "9.4.3.0",
+   "purl": "pkg:maven/jruby-base@9.4.3.0",
+   "bom-ref": "jruby-base-9.4.3.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "jruby-stdlib",
+   "version": "9.4.3.0",
+   "purl": "pkg:maven/jruby-stdlib@9.4.3.0",
+   "bom-ref": "jruby-stdlib-9.4.3.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "json-smart",
+   "version": "2.4.11",
+   "purl": "pkg:maven/json-smart@2.4.11",
+   "bom-ref": "json-smart-2.4.11.jar"
+  },
+  {
+   "type": "library",
+   "name": "jsoup",
+   "version": "1.16.1",
+   "purl": "pkg:maven/jsoup@1.16.1",
+   "bom-ref": "jsoup-1.16.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "jsr305",
+   "version": "3.0.2",
+   "purl": "pkg:maven/jsr305@3.0.2",
+   "bom-ref": "jsr305-3.0.2.jar"
+  },
+  {
+   "type": "library",
+   "name": "jul-to-slf4j",
+   "version": "2.0.9",
+   "purl": "pkg:maven/jul-to-slf4j@2.0.9",
+   "bom-ref": "jul-to-slf4j-2.0.9.jar"
+  },
+  {
+   "type": "library",
+   "name": "jwks-rsa",
+   "version": "0.22.1",
+   "purl": "pkg:maven/jwks-rsa@0.22.1",
+   "bom-ref": "jwks-rsa-0.22.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "jzlib",
+   "version": "1.1.5",
+   "purl": "pkg:maven/jzlib@1.1.5",
+   "bom-ref": "jzlib-1.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "lang-tag",
+   "version": "1.7",
+   "purl": "pkg:maven/lang-tag@1.7",
+   "bom-ref": "lang-tag-1.7.jar"
+  },
+  {
+   "type": "library",
+   "name": "listenablefuture",
+   "version": "9999.0-empty-to-avoid-conflict-with-guava",
+   "purl": "pkg:maven/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+   "bom-ref": "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
+  },
+  {
+   "type": "library",
+   "name": "log4j-api",
+   "version": "2.20.0",
+   "purl": "pkg:maven/log4j-api@2.20.0",
+   "bom-ref": "log4j-api-2.20.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "log4j-to-slf4j",
+   "version": "2.20.0",
+   "purl": "pkg:maven/log4j-to-slf4j@2.20.0",
+   "bom-ref": "log4j-to-slf4j-2.20.0.jar"
+  },
+  {
+   "type": "library",
+   "name": "logback-classic",
+   "version": "1.4.11",
+   "purl": "pkg:maven/logback-classic@1.4.11",
+   "bom-ref": "logback-classic-1.4.11.jar"
+  },
+  {
+   "type": "library",
+   "name": "logback-core",
+   "version": "1.4.11",
+   "purl": "pkg:maven/logback-core@1.4.11",
+   "bom-ref": "logback-core-1.4.11.jar"
+  },
+  {
+   "type": "library",
+   "name": "lombok",
+   "version": "1.18.30",
+   "purl": "pkg:maven/lombok@1.18.30",
+   "bom-ref": "lombok-1.18.30.jar"
+  },
+  {
+   "type": "library",
+   "name": "micrometer-commons",
+   "version": "1.11.5",
+   "purl": "pkg:maven/micrometer-commons@1.11.5",
+   "bom-ref": "micrometer-commons-1.11.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "micrometer-core",
+   "version": "1.11.5",
+   "purl": "pkg:maven/micrometer-core@1.11.5",
+   "bom-ref": "micrometer-core-1.11.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "micrometer-observation",
+   "version": "1.11.5",
+   "purl": "pkg:maven/micrometer-observation@1.11.5",
+   "bom-ref": "micrometer-observation-1.11.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "nimbus-jose-jwt",
+   "version": "9.24.4",
+   "purl": "pkg:maven/nimbus-jose-jwt@9.24.4",
+   "bom-ref": "nimbus-jose-jwt-9.24.4.jar"
+  },
+  {
+   "type": "library",
+   "name": "oauth2-oidc-sdk",
+   "version": "9.43.3",
+   "purl": "pkg:maven/oauth2-oidc-sdk@9.43.3",
+   "bom-ref": "oauth2-oidc-sdk-9.43.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "options",
+   "version": "1.6",
+   "purl": "pkg:maven/options@1.6",
+   "bom-ref": "options-1.6.jar"
+  },
+  {
+   "type": "library",
+   "name": "org.glassfish.jaxb-jaxb-core",
+   "version": "4.0.3",
+   "purl": "pkg:maven/org.glassfish.jaxb-jaxb-core@4.0.3",
+   "bom-ref": "org.glassfish.jaxb-jaxb-core-4.0.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "slf4j-api",
+   "version": "2.0.9",
+   "purl": "pkg:maven/slf4j-api@2.0.9",
+   "bom-ref": "slf4j-api-2.0.9.jar"
+  },
+  {
+   "type": "library",
+   "name": "snakeyaml",
+   "version": "1.33",
+   "purl": "pkg:maven/snakeyaml@1.33",
+   "bom-ref": "snakeyaml-1.33.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-aop",
+   "version": "6.0.13",
+   "purl": "pkg:maven/spring-aop@6.0.13",
+   "bom-ref": "spring-aop-6.0.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-aspects",
+   "version": "6.0.13",
+   "purl": "pkg:maven/spring-aspects@6.0.13",
+   "bom-ref": "spring-aspects-6.0.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-beans",
+   "version": "6.0.13",
+   "purl": "pkg:maven/spring-beans@6.0.13",
+   "bom-ref": "spring-beans-6.0.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-boot",
+   "version": "3.1.5",
+   "purl": "pkg:maven/spring-boot@3.1.5",
+   "bom-ref": "spring-boot-3.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-boot-actuator",
+   "version": "3.1.5",
+   "purl": "pkg:maven/spring-boot-actuator@3.1.5",
+   "bom-ref": "spring-boot-actuator-3.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-boot-actuator-autoconfigure",
+   "version": "3.1.5",
+   "purl": "pkg:maven/spring-boot-actuator-autoconfigure@3.1.5",
+   "bom-ref": "spring-boot-actuator-autoconfigure-3.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-boot-autoconfigure",
+   "version": "3.1.5",
+   "purl": "pkg:maven/spring-boot-autoconfigure@3.1.5",
+   "bom-ref": "spring-boot-autoconfigure-3.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-boot-configuration-metadata",
+   "version": "3.1.5",
+   "purl": "pkg:maven/spring-boot-configuration-metadata@3.1.5",
+   "bom-ref": "spring-boot-configuration-metadata-3.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-boot-jarmode-layertools",
+   "version": "3.1.5",
+   "purl": "pkg:maven/spring-boot-jarmode-layertools@3.1.5",
+   "bom-ref": "spring-boot-jarmode-layertools-3.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-boot-properties-migrator",
+   "version": "3.1.5",
+   "purl": "pkg:maven/spring-boot-properties-migrator@3.1.5",
+   "bom-ref": "spring-boot-properties-migrator-3.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-context",
+   "version": "6.0.13",
+   "purl": "pkg:maven/spring-context@6.0.13",
+   "bom-ref": "spring-context-6.0.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-core",
+   "version": "6.0.13",
+   "purl": "pkg:maven/spring-core@6.0.13",
+   "bom-ref": "spring-core-6.0.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-data-commons",
+   "version": "3.1.5",
+   "purl": "pkg:maven/spring-data-commons@3.1.5",
+   "bom-ref": "spring-data-commons-3.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-data-jpa",
+   "version": "3.1.5",
+   "purl": "pkg:maven/spring-data-jpa@3.1.5",
+   "bom-ref": "spring-data-jpa-3.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-expression",
+   "version": "6.0.13",
+   "purl": "pkg:maven/spring-expression@6.0.13",
+   "bom-ref": "spring-expression-6.0.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-jcl",
+   "version": "6.0.13",
+   "purl": "pkg:maven/spring-jcl@6.0.13",
+   "bom-ref": "spring-jcl-6.0.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-jdbc",
+   "version": "6.0.13",
+   "purl": "pkg:maven/spring-jdbc@6.0.13",
+   "bom-ref": "spring-jdbc-6.0.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-orm",
+   "version": "6.0.13",
+   "purl": "pkg:maven/spring-orm@6.0.13",
+   "bom-ref": "spring-orm-6.0.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-security-config",
+   "version": "6.1.5",
+   "purl": "pkg:maven/spring-security-config@6.1.5",
+   "bom-ref": "spring-security-config-6.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-security-core",
+   "version": "6.1.5",
+   "purl": "pkg:maven/spring-security-core@6.1.5",
+   "bom-ref": "spring-security-core-6.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-security-crypto",
+   "version": "6.1.5",
+   "purl": "pkg:maven/spring-security-crypto@6.1.5",
+   "bom-ref": "spring-security-crypto-6.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-security-oauth2-client",
+   "version": "6.1.5",
+   "purl": "pkg:maven/spring-security-oauth2-client@6.1.5",
+   "bom-ref": "spring-security-oauth2-client-6.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-security-oauth2-core",
+   "version": "6.1.5",
+   "purl": "pkg:maven/spring-security-oauth2-core@6.1.5",
+   "bom-ref": "spring-security-oauth2-core-6.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-security-oauth2-jose",
+   "version": "6.1.5",
+   "purl": "pkg:maven/spring-security-oauth2-jose@6.1.5",
+   "bom-ref": "spring-security-oauth2-jose-6.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-security-web",
+   "version": "6.1.5",
+   "purl": "pkg:maven/spring-security-web@6.1.5",
+   "bom-ref": "spring-security-web-6.1.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-tx",
+   "version": "6.0.13",
+   "purl": "pkg:maven/spring-tx@6.0.13",
+   "bom-ref": "spring-tx-6.0.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-web",
+   "version": "6.0.13",
+   "purl": "pkg:maven/spring-web@6.0.13",
+   "bom-ref": "spring-web-6.0.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "spring-webmvc",
+   "version": "6.0.13",
+   "purl": "pkg:maven/spring-webmvc@6.0.13",
+   "bom-ref": "spring-webmvc-6.0.13.jar"
+  },
+  {
+   "type": "library",
+   "name": "thymeleaf",
+   "version": "3.1.1.RELEASE",
+   "purl": "pkg:maven/thymeleaf@3.1.1.RELEASE",
+   "bom-ref": "thymeleaf-3.1.1.RELEASE.jar"
+  },
+  {
+   "type": "library",
+   "name": "thymeleaf-extras-springsecurity6",
+   "version": "3.1.2.RELEASE",
+   "purl": "pkg:maven/thymeleaf-extras-springsecurity6@3.1.2.RELEASE",
+   "bom-ref": "thymeleaf-extras-springsecurity6-3.1.2.RELEASE.jar"
+  },
+  {
+   "type": "library",
+   "name": "thymeleaf-spring6",
+   "version": "3.1.1.RELEASE",
+   "purl": "pkg:maven/thymeleaf-spring6@3.1.1.RELEASE",
+   "bom-ref": "thymeleaf-spring6-3.1.1.RELEASE.jar"
+  },
+  {
+   "type": "library",
+   "name": "tomcat-embed-el",
+   "version": "10.1.15",
+   "purl": "pkg:maven/tomcat-embed-el@10.1.15",
+   "bom-ref": "tomcat-embed-el-10.1.15.jar"
+  },
+  {
+   "type": "library",
+   "name": "txw2",
+   "version": "4.0.3",
+   "purl": "pkg:maven/txw2@4.0.3",
+   "bom-ref": "txw2-4.0.3.jar"
+  },
+  {
+   "type": "library",
+   "name": "unbescape",
+   "version": "1.1.6.RELEASE",
+   "purl": "pkg:maven/unbescape@1.1.6.RELEASE",
+   "bom-ref": "unbescape-1.1.6.RELEASE.jar"
+  },
+  {
+   "type": "library",
+   "name": "undertow-core",
+   "version": "2.3.10.Final",
+   "purl": "pkg:maven/undertow-core@2.3.10.Final",
+   "bom-ref": "undertow-core-2.3.10.Final.jar"
+  },
+  {
+   "type": "library",
+   "name": "undertow-servlet",
+   "version": "2.3.10.Final",
+   "purl": "pkg:maven/undertow-servlet@2.3.10.Final",
+   "bom-ref": "undertow-servlet-2.3.10.Final.jar"
+  },
+  {
+   "type": "library",
+   "name": "undertow-websockets-jsr",
+   "version": "2.3.10.Final",
+   "purl": "pkg:maven/undertow-websockets-jsr@2.3.10.Final",
+   "bom-ref": "undertow-websockets-jsr-2.3.10.Final.jar"
+  },
+  {
+   "type": "library",
+   "name": "webjars-locator-core",
+   "version": "0.53",
+   "purl": "pkg:maven/webjars-locator-core@0.53",
+   "bom-ref": "webjars-locator-core-0.53.jar"
+  },
+  {
+   "type": "library",
+   "name": "wildfly-client-config",
+   "version": "1.0.1.Final",
+   "purl": "pkg:maven/wildfly-client-config@1.0.1.Final",
+   "bom-ref": "wildfly-client-config-1.0.1.Final.jar"
+  },
+  {
+   "type": "library",
+   "name": "wildfly-common",
+   "version": "1.5.4.Final",
+   "purl": "pkg:maven/wildfly-common@1.5.4.Final",
+   "bom-ref": "wildfly-common-1.5.4.Final.jar"
+  },
+  {
+   "type": "library",
+   "name": "xml-resolver",
+   "version": "1.2",
+   "purl": "pkg:maven/xml-resolver@1.2",
+   "bom-ref": "xml-resolver-1.2.jar"
+  },
+  {
+   "type": "library",
+   "name": "xmlpull",
+   "version": "1.1.3.1",
+   "purl": "pkg:maven/xmlpull@1.1.3.1",
+   "bom-ref": "xmlpull-1.1.3.1.jar"
+  },
+  {
+   "type": "library",
+   "name": "xnio-api",
+   "version": "3.8.8.Final",
+   "purl": "pkg:maven/xnio-api@3.8.8.Final",
+   "bom-ref": "xnio-api-3.8.8.Final.jar"
+  },
+  {
+   "type": "library",
+   "name": "xnio-nio",
+   "version": "3.8.8.Final",
+   "purl": "pkg:maven/xnio-nio@3.8.8.Final",
+   "bom-ref": "xnio-nio-3.8.8.Final.jar"
+  },
+  {
+   "type": "library",
+   "name": "xpp3_min",
+   "version": "1.1.4c",
+   "purl": "pkg:maven/xpp3_min@1.1.4c",
+   "bom-ref": "xpp3_min-1.1.4c.jar"
+  },
+  {
+   "type": "library",
+   "name": "xstream",
+   "version": "1.4.5",
+   "purl": "pkg:maven/xstream@1.4.5",
+   "bom-ref": "xstream-1.4.5.jar"
+  },
+  {
+   "type": "library",
+   "name": "zxcvbn",
+   "version": "1.8.0",
+   "purl": "pkg:maven/zxcvbn@1.8.0",
+   "bom-ref": "zxcvbn-1.8.0.jar"
+  }
+ ]
+}

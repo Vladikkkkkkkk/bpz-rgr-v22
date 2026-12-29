@@ -1,0 +1,8 @@
+ID,Актив,Загроза (STRIDE),CWE,Маршрут/клас цілі,CVSS 3.1 вектор,Бал,Рівень,Імовірність,Вплив,Стратегія,Статус
+F1,Профілі користувачів,Information Disclosure / Elevation,CWE-639,GET /IDOR/profile/{userId},AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N,6.5,Medium,Висока,Середній,Мітигувати,Виправлено
+F2,Профілі + роль,Tampering / Elevation,CWE-639+CWE-269,PUT /IDOR/profile/{userId},AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N,8.1,High,Висока,Високий,Мітигувати,Виправлено
+F3,Перелік користувачів + хеші,Information Disclosure / Elevation,CWE-862+CWE-306,GET /access-control/users,AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N,7.1,High,Висока,Високий,Мітигувати,Виправлено
+F4,Адмін-функції,Elevation,CWE-602,POST /access-control/hidden-menu,AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N,4.3,Medium,Середня,Низький,Мітигувати,Виправлено
+F5,Хеші паролів,Spoofing / Elevation,CWE-760+CWE-916,DisplayUser#genUserHash,AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N,5.3,Medium,Середня,Середній,Мітигувати,Виправлено
+F6,Ідентифікатор сесії,Spoofing / Elevation,CWE-330+CWE-384,HijackSessionAuthenticationProvider,AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N,7.4,High,Низька,Високий,Мітигувати,Виправлено
+R7,Авторизаційні рішення,Repudiation,CWE-778,наскрізно,—,—,Low,Середня,Низький,Прийняти,Рекомендація Р5

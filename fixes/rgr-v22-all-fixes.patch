@@ -1,0 +1,209 @@
+diff -ruN '--exclude=.git' a/src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java b/src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java
+--- a/src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java	2026-12-18 00:22:56.723718438 +0200
++++ b/src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java	2026-12-18 00:26:58.623163775 +0200
+@@ -49,8 +49,15 @@
+   protected static final int MAX_SESSIONS = 50;
+ 
+   private static final DoublePredicate PROBABILITY_DOUBLE_PREDICATE = pr -> pr < 0.75;
++  // FIX (F6/CWE-330, CWE-384): замість передбачуваного лічильника+часу — CSPRNG,
++  // 128 біт ентропії; ідентифікатор не екстраполюється зі зразків.
++  private static final java.security.SecureRandom RNG = new java.security.SecureRandom();
+   private static final Supplier<String> GENERATE_SESSION_ID =
+-      () -> ++id + "-" + Instant.now().toEpochMilli();
++      () -> {
++        byte[] b = new byte[16];
++        RNG.nextBytes(b);
++        return java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(b);
++      };
+   public static final Supplier<Authentication> AUTHENTICATION_SUPPLIER =
+       () -> Authentication.builder().id(GENERATE_SESSION_ID.get()).build();
+ 
+diff -ruN '--exclude=.git' a/src/main/java/org/owasp/webgoat/lessons/idor/IDOREditOtherProfile.java b/src/main/java/org/owasp/webgoat/lessons/idor/IDOREditOtherProfile.java
+--- a/src/main/java/org/owasp/webgoat/lessons/idor/IDOREditOtherProfile.java	2026-12-18 00:22:56.723878085 +0200
++++ b/src/main/java/org/owasp/webgoat/lessons/idor/IDOREditOtherProfile.java	2026-12-18 00:29:58.707170216 +0200
+@@ -56,60 +56,18 @@
+       @PathVariable("userId") String userId, @RequestBody UserProfile userSubmittedProfile) {
+ 
+     String authUserId = (String) userSessionData.getValue("idor-authenticated-user-id");
+-    // this is where it starts ... accepting the user submitted ID and assuming it will be the same
+-    // as the logged in userId and not checking for proper authorization
+-    // Certain roles can sometimes edit others' profiles, but we shouldn't just assume that and let
+-    // everyone, right?
+-    // Except that this is a vulnerable app ... so we will
+-    UserProfile currentUserProfile = new UserProfile(userId);
+-    if (userSubmittedProfile.getUserId() != null
+-        && !userSubmittedProfile.getUserId().equals(authUserId)) {
+-      // let's get this started ...
+-      currentUserProfile.setColor(userSubmittedProfile.getColor());
+-      currentUserProfile.setRole(userSubmittedProfile.getRole());
+-      // we will persist in the session object for now in case we want to refer back or use it later
+-      userSessionData.setValue("idor-updated-other-profile", currentUserProfile);
+-      if (currentUserProfile.getRole() <= 1
+-          && currentUserProfile.getColor().equalsIgnoreCase("red")) {
+-        return success(this)
+-            .feedback("idor.edit.profile.success1")
+-            .output(currentUserProfile.profileToMap().toString())
+-            .build();
+-      }
+-
+-      if (currentUserProfile.getRole() > 1
+-          && currentUserProfile.getColor().equalsIgnoreCase("red")) {
+-        return failed(this)
+-            .feedback("idor.edit.profile.failure1")
+-            .output(currentUserProfile.profileToMap().toString())
+-            .build();
+-      }
+-
+-      if (currentUserProfile.getRole() <= 1
+-          && !currentUserProfile.getColor().equalsIgnoreCase("red")) {
+-        return failed(this)
+-            .feedback("idor.edit.profile.failure2")
+-            .output(currentUserProfile.profileToMap().toString())
+-            .build();
+-      }
+-
+-      // else
+-      return failed(this)
+-          .feedback("idor.edit.profile.failure3")
+-          .output(currentUserProfile.profileToMap().toString())
+-          .build();
+-    } else if (userSubmittedProfile.getUserId() != null
+-        && userSubmittedProfile.getUserId().equals(authUserId)) {
++    // FIX (F2/CWE-639+CWE-269): userId завжди береться із сесії, а не з тіла/шляху запиту;
++    // редагування дозволене лише ВЛАСНОГО профілю. Поле role від клієнта ІГНОРУЄТЬСЯ
++    // (захист від mass assignment) — роль змінюється лише окремим адмін-ендпоінтом.
++    if (userId == null || !userId.equals(authUserId)) {
+       return failed(this).feedback("idor.edit.profile.failure4").build();
+     }
+-
+-    if (currentUserProfile.getColor().equals("black") && currentUserProfile.getRole() <= 1) {
+-      return success(this)
+-          .feedback("idor.edit.profile.success2")
+-          .output(userSessionData.getValue("idor-updated-own-profile").toString())
+-          .build();
+-    } else {
+-      return failed(this).feedback("idor.edit.profile.failure3").build();
+-    }
++    UserProfile currentUserProfile = new UserProfile(authUserId);
++    currentUserProfile.setColor(userSubmittedProfile.getColor());
++    userSessionData.setValue("idor-updated-own-profile", currentUserProfile);
++    return success(this)
++        .feedback("idor.edit.profile.success2")
++        .output(currentUserProfile.profileToMap().toString())
++        .build();
+   }
+ }
+diff -ruN '--exclude=.git' a/src/main/java/org/owasp/webgoat/lessons/idor/IDORViewOtherProfile.java b/src/main/java/org/owasp/webgoat/lessons/idor/IDORViewOtherProfile.java
+--- a/src/main/java/org/owasp/webgoat/lessons/idor/IDORViewOtherProfile.java	2026-12-18 00:22:56.723878085 +0200
++++ b/src/main/java/org/owasp/webgoat/lessons/idor/IDORViewOtherProfile.java	2026-12-18 00:29:56.455170135 +0200
+@@ -60,23 +60,16 @@
+     if (obj != null && obj.equals("tom")) {
+       // going to use session auth to view this one
+       String authUserId = (String) userSessionData.getValue("idor-authenticated-user-id");
+-      if (userId != null && !userId.equals(authUserId)) {
+-        // on the right track
+-        UserProfile requestedProfile = new UserProfile(userId);
+-        // secure code would ensure there was a horizontal access control check prior to dishing up
+-        // the requested profile
+-        if (requestedProfile.getUserId() != null
+-            && requestedProfile.getUserId().equals("2342388")) {
+-          return success(this)
+-              .feedback("idor.view.profile.success")
+-              .output(requestedProfile.profileToMap().toString())
+-              .build();
+-        } else {
+-          return failed(this).feedback("idor.view.profile.close1").build();
+-        }
+-      } else {
++      // FIX (F1/CWE-639): горизонтальний контроль доступу. Дозволяємо перегляд
++      // лише ВЛАСНОГО профілю; будь-який чужий userId -> відмова (403-еквівалент).
++      if (userId == null || !userId.equals(authUserId)) {
+         return failed(this).feedback("idor.view.profile.close2").build();
+       }
++      UserProfile ownProfile = new UserProfile(userId);
++      return success(this)
++          .feedback("idor.view.profile.success")
++          .output(ownProfile.profileToMap().toString())
++          .build();
+     }
+     return failed(this).build();
+   }
+diff -ruN '--exclude=.git' a/src/main/java/org/owasp/webgoat/lessons/missingac/DisplayUser.java b/src/main/java/org/owasp/webgoat/lessons/missingac/DisplayUser.java
+--- a/src/main/java/org/owasp/webgoat/lessons/missingac/DisplayUser.java	2026-12-18 00:22:56.724352711 +0200
++++ b/src/main/java/org/owasp/webgoat/lessons/missingac/DisplayUser.java	2026-12-18 00:30:52.851172152 +0200
+@@ -50,13 +50,14 @@
+     }
+   }
+ 
+-  protected String genUserHash(String username, String password, String passwordSalt)
+-      throws Exception {
+-    MessageDigest md = MessageDigest.getInstance("SHA-256");
+-    // salting is good, but static & too predictable ... short too for a salt
+-    String salted = password + passwordSalt + username;
+-    // md.update(salted.getBytes("UTF-8")); // Change this to "UTF-16" if needed
+-    byte[] hash = md.digest(salted.getBytes(StandardCharsets.UTF_8));
+-    return Base64.getEncoder().encodeToString(hash);
++  // FIX (F5/CWE-760, CWE-916): замість одноразового SHA-256 зі статичною,
++  // передбачуваною сіллю — адаптивна KDF (BCrypt, work factor 12) із випадковою
++  // сіллю, вбудованою у сам результат. Хеш стає недетермінованим і не відтворюваним
++  // офлайн за відомою формулою (static salt + SHA-256), як це було можливо раніше.
++  private static final org.springframework.security.crypto.password.PasswordEncoder ENCODER =
++      new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder(12);
++
++  protected String genUserHash(String username, String password, String passwordSalt) {
++    return ENCODER.encode(password);
+   }
+ }
+diff -ruN '--exclude=.git' a/src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACHiddenMenus.java b/src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACHiddenMenus.java
+--- a/src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACHiddenMenus.java	2026-12-18 00:22:56.724414323 +0200
++++ b/src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACHiddenMenus.java	2026-12-29 02:16:47.061632475 +0200
+@@ -38,11 +38,26 @@
+ })
+ public class MissingFunctionACHiddenMenus extends AssignmentEndpoint {
+ 
++  @org.springframework.beans.factory.annotation.Autowired
++  private MissingAccessControlUserRepository userRepository;
++
+   @PostMapping(
+       path = "/access-control/hidden-menu",
+       produces = {"application/json"})
+   @ResponseBody
+-  public AttackResult completed(String hiddenMenu1, String hiddenMenu2) {
++  public org.springframework.http.ResponseEntity<AttackResult> guarded(
++      String hiddenMenu1, String hiddenMenu2) {
++    // FIX (F4/CWE-602): рішення про доступ ухвалюється на сервері, а не прихованням у UI.
++    var currentUser = userRepository.findByUsername(getWebSession().getUserName());
++    if (currentUser == null || !currentUser.isAdmin()) {
++      return org.springframework.http.ResponseEntity.status(
++              org.springframework.http.HttpStatus.FORBIDDEN)
++          .build();
++    }
++    return org.springframework.http.ResponseEntity.ok(completed(hiddenMenu1, hiddenMenu2));
++  }
++
++  AttackResult completed(String hiddenMenu1, String hiddenMenu2) {
+     if (hiddenMenu1.equals("Users") && hiddenMenu2.equals("Config")) {
+       return success(this).output("").feedback("access-control.hidden-menus.success").build();
+     }
+diff -ruN '--exclude=.git' a/src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACUsers.java b/src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACUsers.java
+--- a/src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACUsers.java	2026-12-18 00:22:56.724414323 +0200
++++ b/src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACUsers.java	2026-12-18 00:26:44.967163287 +0200
+@@ -70,10 +70,17 @@
+       path = {"access-control/users"},
+       consumes = "application/json")
+   @ResponseBody
++  // FIX (F3/CWE-862, CWE-306): вертикальний контроль доступу рівня функції —
++  // маршрут доступний лише автентифікованому користувачу з роллю ADMIN.
++  @org.springframework.security.access.prepost.PreAuthorize("hasRole('ADMIN')")
+   public ResponseEntity<List<DisplayUser>> usersService() {
++    var currentUser = userRepository.findByUsername(webSession.getUserName());
++    if (currentUser == null || !currentUser.isAdmin()) {
++      return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
++    }
+     return ResponseEntity.ok(
+         userRepository.findAllUsers().stream()
+-            .map(user -> new DisplayUser(user, PASSWORD_SALT_SIMPLE))
++            .map(user -> new DisplayUser(user, PASSWORD_SALT_ADMIN))
+             .collect(Collectors.toList()));
+   }
+ 

@@ -1,0 +1,64 @@
+rules:
+  # ── F1/F2: @PathVariable, що керує вибіркою/записом ресурсу без перевірки авторизації ──
+  - id: rgr.idor.pathvariable-no-authz
+    languages: [java]
+    severity: ERROR
+    message: >
+      Ідентифікатор ресурсу, що приходить з URL (@PathVariable), використовується для
+      доступу до об'єкта без горизонтальної перевірки прав (порівняння з принципалом).
+      Імовірний IDOR / обхід авторизації (CWE-639).
+    metadata:
+      cwe: "CWE-639: Authorization Bypass Through User-Controlled Key"
+      owasp: "A01:2021 Broken Access Control"
+      variant: "22"
+    patterns:
+      - pattern-either:
+          - pattern: |
+              @GetMapping(...)
+              $RET $M(..., @PathVariable(...) $T $ID, ...) { ... }
+          - pattern: |
+              @PutMapping(...)
+              $RET $M(..., @PathVariable(...) $T $ID, ...) { ... }
+      # немає виклику типової перевірки авторизації в тілі методу
+      - pattern-not-inside: |
+          { ... $AUTH.hasPermission(...); ... }
+      - metavariable-regex:
+          metavariable: $ID
+          regex: (?i).*(userid|id|profile|account).*
+
+  # ── F3: контролер під /access-control без серверної перевірки ролі ──
+  - id: rgr.missing-function-level-ac
+    languages: [java]
+    severity: ERROR
+    message: >
+      Маршрут адміністративної функції доступний без @PreAuthorize/hasRole — відсутній
+      контроль доступу рівня функції (CWE-862 / CWE-306).
+    metadata:
+      cwe: "CWE-862: Missing Authorization"
+      owasp: "A01:2021 Broken Access Control"
+      variant: "22"
+    patterns:
+      - pattern-inside: |
+          @GetMapping(path = {"access-control/$P"}, ...)
+          $RET $M(...) { ... }
+      - pattern-not-inside: |
+          @PreAuthorize(...)
+          ...
+      - pattern-not: |
+          $RET $M(...) { ... $U.isAdmin() ... }
+
+  # ── F5: одноразовий хеш зі статичною сіллю ──
+  - id: rgr.weak-hash-static-salt
+    languages: [java]
+    severity: WARNING
+    message: >
+      MessageDigest(SHA-256) зі статичною/передбачуваною сіллю для похідної пароля.
+      Швидкий одноразовий хеш без випадкової солі (CWE-760 / CWE-916).
+    metadata:
+      cwe: "CWE-760: Use of a One-Way Hash with a Predictable Salt"
+      owasp: "A02:2021 Cryptographic Failures"
+      variant: "22"
+    patterns:
+      - pattern: MessageDigest.getInstance("SHA-256")
+      - pattern-inside: |
+          $T $F(..., String $SALT, ...) { ... }

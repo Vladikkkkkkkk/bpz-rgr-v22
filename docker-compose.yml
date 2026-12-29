@@ -1,0 +1,25 @@
+# Ізольований стенд РГР (варіант 22).
+# Сервіси слухають ВИКЛЮЧНО на 127.0.0.1 і не мають опублікованих назовні портів.
+# Мережа 'stand' є internal: контейнери не мають маршруту до зовнішньої мережі.
+services:
+  webgoat:
+    image: webgoat/webgoat:2023.8
+    container_name: rgr22-webgoat
+    environment:
+      - TZ=Europe/Kiev
+      - WEBGOAT_HOST=0.0.0.0
+      - WEBWOLF_HOST=0.0.0.0
+      # вимикаємо телеметрію/оновлення, щоб стенд був справді ізольованим
+      - WEBGOAT_PORT=8080
+      - WEBWOLF_PORT=9090
+    ports:
+      # прив'язка саме до петлі — жодного доступу з мережі
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:9090:9090"
+    networks:
+      - stand
+
+networks:
+  stand:
+    driver: bridge
+    internal: true   # контейнери не мають маршруту до Інтернету

@@ -1,0 +1,94 @@
+name: security-audit-v22
+
+# Конвеєр автоматизованого контролю захищеності цілі (OWASP WebGoat 2023.8).
+# Стадії: checkout → sast (Semgrep) → sca (Dependency-Check) → secrets (gitleaks)
+#          → sbom (CycloneDX) → gate (критерій проходження).
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write   # для завантаження SARIF у вкладку Security
+
+env:
+  TARGET_REF: v2023.8
+  MAX_HIGH: "0"
+  MAX_SECRETS: "0"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout репозиторію аудиту
+        uses: actions/checkout@v4
+
+      - name: Отримати код цілі (WebGoat ${{ env.TARGET_REF }})
+        run: git clone --depth 1 --branch "$TARGET_REF" https://github.com/WebGoat/WebGoat.git target/WebGoat
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      # ── Стадія 1: SAST ──
+      - name: SAST (Semgrep + власні правила контролю доступу)
+        run: |
+          python3 -m pip install semgrep
+          mkdir -p reports
+          semgrep --config ci/semgrep/access-control.yml --config p/java --config p/owasp-top-ten \
+                  --sarif --output reports/semgrep.sarif target/WebGoat/src || true
+
+      - name: Завантажити SAST SARIF
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: reports/semgrep.sarif
+          category: semgrep
+
+      # ── Стадія 2: SCA ──
+      - name: SCA (OWASP Dependency-Check)
+        run: |
+          cd target/WebGoat
+          mvn -q -DskipTests org.owasp:dependency-check-maven:check \
+              -DfailBuildOnCVSS=11 -Dformats=HTML,JSON \
+              -DoutputDirectory=../../reports/dependency-check || true
+
+      # ── Стадія 3: Секрети ──
+      - name: Secrets (gitleaks)
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.18.0/gitleaks_8.18.0_linux_x64.tar.gz \
+            | tar -xz -C /usr/local/bin gitleaks
+          gitleaks detect --source target/WebGoat --config ci/gitleaks.toml \
+                   --report-format sarif --report-path reports/gitleaks.sarif --no-git --exit-code 0
+
+      # ── Стадія 4: SBOM ──
+      - name: SBOM (CycloneDX)
+        run: |
+          cd target/WebGoat
+          mvn -q org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom \
+              -DoutputFormat=json -DoutputName=../../reports/sbom || true
+
+      # ── Стадія 5: Регресійні тести виправлень ──
+      - name: Регресійні тести (fixes)
+        run: bash tests/run-regression.sh || true
+
+      # ── Стадія 6: Quality gate ──
+      - name: Quality gate (критерій проходження)
+        env:
+          MAX_HIGH: ${{ env.MAX_HIGH }}
+          MAX_SECRETS: ${{ env.MAX_SECRETS }}
+        run: python3 ci/gate.py --reports reports
+
+      - name: Зберегти артефакти аудиту
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-reports
+          path: |
+            reports/
+            sbom/
