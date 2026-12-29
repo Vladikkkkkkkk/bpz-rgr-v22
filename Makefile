@@ -1,5 +1,5 @@
 # Команди аудиту РГР (варіант 22). Передбачають, що код цілі лежить у target/WebGoat.
-include .env
+-include .env
 export
 
 TARGET := target/WebGoat
@@ -7,14 +7,17 @@ VULN_JAR ?= webgoat-2023.8.jar
 FIXED_JAR ?= $(TARGET)/target/webgoat-2023.8.jar
 REPORTS := reports
 
-.PHONY: live-test up down sast sca secrets scan sbom test gate clean
+.PHONY: docker-test live-test up down sast sca secrets scan sbom test gate clean
 
-up:            ## Розгорнути ізольований стенд
-	docker compose up -d
-	@echo "WebGoat: http://127.0.0.1:$(WEBGOAT_PORT)/WebGoat"
+up:            ## Зібрати й підняти ізольований стенд (Docker)
+	docker compose build
+	docker compose up -d webgoat-vuln webgoat-fixed
 
 down:          ## Зупинити стенд
-	docker compose down
+	docker compose --profile test down -v
+
+docker-test:   ## Ізоляція + регресія F1-F6 до/після всередині Docker-мережі
+	docker compose --profile test run --rm tester
 
 $(REPORTS):
 	mkdir -p $(REPORTS)

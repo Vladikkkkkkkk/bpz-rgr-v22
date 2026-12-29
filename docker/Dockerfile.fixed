@@ -1,0 +1,19 @@
+# Збірка WebGoat 2023.8 з виправленнями РГР (fixes/rgr-v22-all-fixes.patch).
+# Збирання (потрібен Інтернет) відбувається на етапі build; під час роботи контейнер ізольований.
+FROM maven:3.9-eclipse-temurin-17 AS build
+ARG WEBGOAT_VERSION=2023.8
+RUN apt-get update && apt-get install -y --no-install-recommends patch && rm -rf /var/lib/apt/lists/* \
+ && git clone --depth 1 --branch v${WEBGOAT_VERSION} https://github.com/WebGoat/WebGoat.git /src
+COPY fixes/rgr-v22-all-fixes.patch /tmp/fixes.patch
+WORKDIR /src
+RUN patch -p1 < /tmp/fixes.patch
+RUN mvn -q -B -DskipTests -Dspotless.check.skip=true -Dspotless.apply.skip=true package \
+ && cp "$(ls target/webgoat-*.jar | grep -v original | head -1)" /webgoat.jar
+
+FROM eclipse-temurin:17-jre
+COPY --from=build /webgoat.jar /app/webgoat.jar
+RUN useradd -m goat && chown -R goat /app
+USER goat
+ENV WEBGOAT_HOST=0.0.0.0 WEBWOLF_HOST=0.0.0.0 WEBGOAT_PORT=8080 WEBWOLF_PORT=9090
+EXPOSE 8080 9090
+ENTRYPOINT ["java","-jar","/app/webgoat.jar"]

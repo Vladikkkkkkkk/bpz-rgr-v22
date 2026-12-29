@@ -1,0 +1,6 @@
+FROM python:3.12-slim
+WORKDIR /work
+COPY tests/live/regression_live.py /work/regression_live.py
+COPY docker/run-regression.sh /work/run-regression.sh
+RUN chmod +x /work/run-regression.sh
+ENTRYPOINT ["/work/run-regression.sh"]

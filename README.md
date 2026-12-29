@@ -13,7 +13,7 @@
 bpz-rgr-v22/
 ├── README.md                     ← цей файл (розгортання + огляд)
 ├── .env.example                  ← шаблон змінних середовища
-├── docker-compose.yml            ← ізольований стенд WebGoat на 127.0.0.1
+├── docker-compose.yml            ← ізольований стенд WebGoat (Docker, internal-мережа)
 ├── Makefile                      ← типові команди (up / scan / test / sbom / gate)
 ├── docs/
 │   ├── 01-threat-model/          ← DFD, STRIDE, реєстр ризиків (Етап 1)
@@ -40,10 +40,9 @@ git clone https://github.com/Vladikkkkkkkk/bpz-rgr-v22.git bpz-rgr-v22
 cd bpz-rgr-v22
 cp .env.example .env
 
-# 2. Розгорнути ізольований стенд WebGoat (тільки 127.0.0.1)
-docker compose up -d
-#   WebGoat:  http://127.0.0.1:8080/WebGoat
-#   WebWolf:  http://127.0.0.1:9090/WebWolf
+# 2. Розгорнути ізольований стенд (Docker, мережа internal: без виходу назовні)
+make up           # вразлива (webgoat-vuln) і виправлена (webgoat-fixed) збірки
+make docker-test  # перевірка ізоляції + регресія F1–F6 до/після; вивід у reports/docker/
 
 # 3. Отримати код цілі для статичного аналізу (Етап 2)
 git clone --depth 1 --branch v2023.8 https://github.com/WebGoat/WebGoat.git target/WebGoat

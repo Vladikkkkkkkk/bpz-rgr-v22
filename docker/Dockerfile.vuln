@@ -1,0 +1,9 @@
+# Вихідна (вразлива) збірка WebGoat 2023.8 – офіційний release jar.
+FROM eclipse-temurin:17-jre
+ARG WEBGOAT_VERSION=2023.8
+ADD https://github.com/WebGoat/WebGoat/releases/download/v${WEBGOAT_VERSION}/webgoat-${WEBGOAT_VERSION}.jar /app/webgoat.jar
+RUN useradd -m goat && chown -R goat /app
+USER goat
+ENV WEBGOAT_HOST=0.0.0.0 WEBWOLF_HOST=0.0.0.0 WEBGOAT_PORT=8080 WEBWOLF_PORT=9090
+EXPOSE 8080 9090
+ENTRYPOINT ["java","-jar","/app/webgoat.jar"]
