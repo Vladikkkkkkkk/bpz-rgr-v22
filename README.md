@@ -27,9 +27,8 @@ bpz-rgr-v22/
 ├── .github/workflows/security.yml← конвеєр CI/CD: SAST + SCA + секрети + gate
 ├── sbom/                         ← генерація та зберігання CycloneDX SBOM
 ├── fixes/                        ← виправлення: патчі + захищені еталонні контролери (Етап 4)
-├── tests/java/                   ← регресійні JUnit-тести (запускаються в CI)
 ├── tests/live/regression_live.py ← живий регресійний тест F1–F6 (до/після)
-├── reports/                      ← Semgrep до/після, detect-secrets, SBOM, вивід регресії
+├── reports/                      ← Semgrep до/після, SBOM, вивід регресії
 └── evidence/                     ← знімки екрана доказів F1…F6 та до/після
 ```
 
@@ -52,7 +51,7 @@ git clone --depth 1 --branch v2023.8 https://github.com/WebGoat/WebGoat.git targ
 # 4. Запустити конвеєр аудиту локально
 make scan      # SAST (Semgrep) + SCA (Dependency-Check) + секрети (gitleaks)
 make sbom      # згенерувати CycloneDX SBOM
-make test      # регресійні тести виправлень
+make test      # живий регресійний тест (вихідна збірка проти виправленої)
 make gate      # критерій проходження (quality gate)
 ```
 
@@ -63,7 +62,7 @@ make gate      # критерій проходження (quality gate)
 | 1. Опис системи та модель загроз | `docs/01-threat-model/` |
 | 2. Автоматизований аналіз + тріаж | `.github/workflows/security.yml`, `ci/`, `docs/02-automated-analysis/`, `sbom/` |
 | 3. Ручна перевірка ≥5 вразливостей | `docs/03-findings/F1…F6`, `evidence/` |
-| 4. Усунення + регресійні тести | `fixes/`, `tests/java/`, `docs/04-remediation/` |
+| 4. Усунення + регресійні тести | `fixes/`, `tests/live/`, `docs/04-remediation/` |
 | 5. Звіт і рекомендації | `РГР_Звіт_Варіант22.pdf` (здається окремо) |
 
 ## Відповідність коміту

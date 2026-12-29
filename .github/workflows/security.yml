@@ -1,8 +1,8 @@
 name: security-audit-v22
 
-# Конвеєр автоматизованого контролю захищеності цілі (OWASP WebGoat 2023.8).
-# Стадії: checkout → sast (Semgrep) → sca (Dependency-Check) → secrets (gitleaks)
-#          → sbom (CycloneDX) → gate (критерій проходження).
+# Конвеєр контролю захищеності цілі (OWASP WebGoat 2023.8), профіль «контроль доступу».
+# checkout → SAST до виправлень → секрети → SBOM + SCA → виправлення → SAST після →
+# збірка → живий регресійний тест (до/після) → quality gate.
 
 on:
   push:
@@ -12,12 +12,13 @@ on:
 
 permissions:
   contents: read
-  security-events: write   # для завантаження SARIF у вкладку Security
+  security-events: write
 
 env:
   TARGET_REF: v2023.8
   MAX_HIGH: "0"
   MAX_SECRETS: "0"
+  NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
 
 jobs:
   audit:
@@ -36,52 +37,86 @@ jobs:
           java-version: '17'
           cache: maven
 
-      # ── Стадія 1: SAST ──
-      - name: SAST (Semgrep + власні правила контролю доступу)
+      # ── SAST до виправлень: власні правила (базова лінія) ──
+      - name: SAST до виправлень (власні правила)
         run: |
           python3 -m pip install semgrep
           mkdir -p reports
-          semgrep --config ci/semgrep/access-control.yml --config p/java --config p/owasp-top-ten \
-                  --sarif --output reports/semgrep.sarif target/WebGoat/src || true
+          semgrep --config ci/semgrep/access-control.yml --sarif --output reports/baseline.sarif target/WebGoat/src
+
+      - name: SAST публічні набори (довідково)
+        continue-on-error: true
+        run: |
+          semgrep --config p/java --config p/owasp-top-ten --sarif --output reports/semgrep-public.sarif target/WebGoat/src
 
       - name: Завантажити SAST SARIF
+        continue-on-error: true
         uses: github/codeql-action/upload-sarif@v3
         with:
-          sarif_file: reports/semgrep.sarif
-          category: semgrep
+          sarif_file: reports/semgrep-public.sarif
 
-      # ── Стадія 2: SCA ──
-      - name: SCA (OWASP Dependency-Check)
-        run: |
-          cd target/WebGoat
-          mvn -q -DskipTests org.owasp:dependency-check-maven:check \
-              -DfailBuildOnCVSS=11 -Dformats=HTML,JSON \
-              -DoutputDirectory=../../reports/dependency-check || true
-
-      # ── Стадія 3: Секрети ──
+      # ── Секрети: gitleaks із базовою лінією (тріаж 7 відомих знахідок) ──
       - name: Secrets (gitleaks)
         run: |
           curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.18.0/gitleaks_8.18.0_linux_x64.tar.gz \
             | tar -xz -C /usr/local/bin gitleaks
-          gitleaks detect --source target/WebGoat --config ci/gitleaks.toml \
-                   --report-format sarif --report-path reports/gitleaks.sarif --no-git --exit-code 0
+          gitleaks detect --source target/WebGoat --config ci/gitleaks.toml --no-git --exit-code 0 \
+                   --report-format json --report-path reports/gitleaks-all.json || true
+          gitleaks detect --source target/WebGoat --config ci/gitleaks.toml --no-git --exit-code 0 \
+                   --baseline-path ci/baseline/gitleaks-baseline.json \
+                   --report-format sarif --report-path reports/gitleaks.sarif
 
-      # ── Стадія 4: SBOM ──
+      # ── SBOM та SCA ──
       - name: SBOM (CycloneDX)
         run: |
           cd target/WebGoat
-          mvn -q org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom \
-              -DoutputFormat=json -DoutputName=../../reports/sbom || true
+          mvn -q -B -DskipTests -Dspotless.check.skip=true -Dspotless.apply.skip=true \
+              org.cyclonedx:cyclonedx-maven-plugin:2.8.0:makeAggregateBom \
+              -DoutputFormat=json -DoutputName=sbom
+          cp target/sbom.json ../../reports/sbom.json
 
-      # ── Стадія 5: Регресійні тести виправлень ──
-      - name: Регресійні тести (fixes)
-        run: bash tests/run-regression.sh || true
+      - name: SCA (osv-scanner за SBOM)
+        continue-on-error: true
+        run: |
+          curl -sSL -o osv-scanner https://github.com/google/osv-scanner/releases/download/v1.9.2/osv-scanner_linux_amd64
+          chmod +x osv-scanner
+          ./osv-scanner --sbom=reports/sbom.json --format=json --output=reports/osv.json || true
+          ./osv-scanner --sbom=reports/sbom.json --format=table | tee reports/osv.txt || true
 
-      # ── Стадія 6: Quality gate ──
+      - name: SCA (OWASP Dependency-Check, якщо задано NVD_API_KEY)
+        if: ${{ env.NVD_API_KEY != '' }}
+        continue-on-error: true
+        run: |
+          cd target/WebGoat
+          mvn -q -B -DskipTests -Dspotless.check.skip=true -Dspotless.apply.skip=true \
+              org.owasp:dependency-check-maven:check \
+              -DnvdApiKey="$NVD_API_KEY" -DfailBuildOnCVSS=11 -Dformats=HTML,JSON \
+              -DoutputDirectory=../../reports/dependency-check
+
+      # ── Виправлення, збірка, SAST після ──
+      - name: Застосувати виправлення (fixes/rgr-v22-all-fixes.patch)
+        run: |
+          cd target/WebGoat
+          patch -p1 < ../../fixes/rgr-v22-all-fixes.patch
+
+      - name: SAST після виправлень (власні правила)
+        run: semgrep --config ci/semgrep/access-control.yml --sarif --output reports/after.sarif target/WebGoat/src
+
+      - name: Зібрати WebGoat з виправленнями
+        run: |
+          cd target/WebGoat
+          mvn -q -B -DskipTests -Dspotless.check.skip=true -Dspotless.apply.skip=true package
+          ls target/*.jar
+
+      # ── Живий регресійний тест: вихідна збірка проти виправленої ──
+      - name: Регресійний тест F1–F6 (до/після)
+        run: |
+          curl -sSL -o /tmp/webgoat-vuln.jar https://github.com/WebGoat/WebGoat/releases/download/${TARGET_REF}/webgoat-2023.8.jar
+          FIXED=$(ls target/WebGoat/target/webgoat-*.jar | grep -v original | head -1)
+          bash tests/live/ci-live-regression.sh /tmp/webgoat-vuln.jar "$FIXED"
+
+      # ── Quality gate ──
       - name: Quality gate (критерій проходження)
-        env:
-          MAX_HIGH: ${{ env.MAX_HIGH }}
-          MAX_SECRETS: ${{ env.MAX_SECRETS }}
         run: python3 ci/gate.py --reports reports
 
       - name: Зберегти артефакти аудиту
@@ -89,6 +124,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: audit-reports
-          path: |
-            reports/
-            sbom/
+          path: reports/

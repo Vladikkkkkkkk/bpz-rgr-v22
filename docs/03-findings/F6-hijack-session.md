@@ -43,7 +43,7 @@ curl -s --cookie "hijack_cookie=<екстрапольований_id>" \
 2. Видавати **новий** ідентифікатор після входу (захист від фіксації сесії).
 3. Встановити атрибути cookie `HttpOnly`, `Secure`, `SameSite=Strict`.
 
-Див. `fixes/0005-secure-session.patch`, еталон `SecureSessionIdGenerator.java`.
+Див. `fixes/rgr-v22-all-fixes.patch`, еталон `SecureSessionIdGenerator.java`.
 
-**Регресійний тест:** `tests/java/SecureSessionRegressionTest.java` – перевіряє достатню
+**Регресійний тест:** `tests/live/regression_live.py` (сценарій F6) – перевіряє достатню
 ентропію/унікальність послідовно згенерованих ідентифікаторів.

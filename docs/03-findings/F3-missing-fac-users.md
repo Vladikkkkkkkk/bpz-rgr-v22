@@ -59,7 +59,7 @@ HTTP 200 на створення користувача від імені не-�
   `.requestMatchers("/access-control/**").hasRole("ADMIN")`.
 
 Еталонний патерн уже є в цілі (`usersFixed()` з перевіркою `isAdmin()`), застосовуємо його
-до всіх маршрутів `access-control/*`. Див. `fixes/0003-missing-fac.patch`.
+до всіх маршрутів `access-control/*`. Див. `fixes/rgr-v22-all-fixes.patch`.
 
-**Регресійний тест:** `tests/java/MissingFunctionACRegressionTest.java` – USER → `403`,
+**Регресійний тест:** `tests/live/regression_live.py` (сценарій F3) – USER → `403`,
 ADMIN → `200`.

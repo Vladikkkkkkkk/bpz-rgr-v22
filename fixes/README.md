@@ -17,4 +17,3 @@ cd target/WebGoat && patch -p1 < ../../fixes/rgr-v22-all-fixes.patch
 | `missingac/DisplayUser` | F5 | BCrypt (work factor 12) замість SHA-256 зі статичною сіллю |
 | `hijacksession/cas/HijackSessionAuthenticationProvider` | F6 | `SecureRandom`, 128 біт |
 
-`secure-reference/` – додаткові еталонні класи (SecurityConfig тощо) для довідки.

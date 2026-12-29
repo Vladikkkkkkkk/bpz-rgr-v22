@@ -48,7 +48,7 @@ curl -s -b jar.txt -X POST \
    `spring-boot-starter-security` з `PasswordEncoder`), а не одноразовий SHA-256.
 3. Хеші/похідні паролів **не повертати** неадміністративним ролям (пов'язано з F3).
 
-Див. `fixes/0004-secure-hash.patch`, еталон `SecureUserHash.java`.
+Див. `fixes/rgr-v22-all-fixes.patch`, еталон `SecureUserHash.java`.
 
-**Регресійний тест:** `tests/java/SecureHashRegressionTest.java` – дві генерації для
+**Регресійний тест:** `tests/live/regression_live.py` (сценарій F5) – дві генерації для
 однакового пароля дають РІЗНІ хеші (випадкова сіль); перевірка через `matches()`.

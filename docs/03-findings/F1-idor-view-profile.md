@@ -54,8 +54,7 @@ curl -s -b jar.txt http://127.0.0.1:8080/WebGoat/IDOR/profile/2342388
 
 Запровадити **серверну горизонтальну перевірку**: ідентифікатор ресурсу брати з контексту
 сесії (принципала), а не з URL; якщо `{userId}` не збігається з принципалом і користувач не
-має відповідної ролі – повертати `403 Forbidden`. Див. `fixes/0001-idor-horizontal-ac.patch`
-та еталон `fixes/secure-reference/SecureProfileController.java`.
+має відповідної ролі – повертати `403 Forbidden`. Див. `fixes/rgr-v22-all-fixes.patch`
 
-**Регресійний тест:** `tests/java/IDORViewProfileRegressionTest.java` – перевіряє, що запит
-чужого `userId` повертає `403`, а власного – `200`.
+**Регресійний тест:** `tests/live/regression_live.py` (сценарій F1) – перевіряє, що запит
+чужого `userId` відхиляється (профіль не видається).

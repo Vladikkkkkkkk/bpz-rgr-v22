@@ -19,7 +19,7 @@
 |---------|----|-------|
 | Semgrep `rgr.*` | 3 | 2 (обидві – хибнопозитивні, пояснено у звіті, розд. 4.2) |
 | Живий регресійний тест `regression_live.py` | 6 з 6 атак успішні | 6 з 6 заблоковані |
-| JUnit (`tests/java`) | не запускались у середовищі без Maven Central | запускає CI (`make test`) |
+| Quality gate (CI) | – | OK: нових HIGH і нових секретів немає |
 
 Докази: `reports/regression-before.txt`, `reports/regression-after.txt`,
 `evidence/after/regression-before-after.png`, `evidence/after/semgrep-before-after.png`.

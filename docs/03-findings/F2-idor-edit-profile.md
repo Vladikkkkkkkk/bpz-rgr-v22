@@ -55,7 +55,7 @@ curl -s -b jar.txt -X PUT \
    через окремий адмін-ендпоінт із `@PreAuthorize("hasRole('ADMIN')")`.
 3. Для редагування чужого профілю вимагати відповідної ролі, інакше `403`.
 
-Див. `fixes/0002-idor-edit-ac.patch`, еталон `SecureProfileController.java`.
+Див. `fixes/rgr-v22-all-fixes.patch`, еталон `SecureProfileController.java`.
 
-**Регресійний тест:** `tests/java/IDOREditProfileRegressionTest.java` – PUT на чужий
+**Регресійний тест:** `tests/live/regression_live.py` (сценарій F2) – PUT на чужий
 `userId` → `403`; спроба передати `role` у тілі ігнорується.

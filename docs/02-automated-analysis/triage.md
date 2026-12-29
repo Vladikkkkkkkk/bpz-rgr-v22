@@ -23,16 +23,16 @@
 | 4 | Ручний аналіз | – | `MissingFunctionACUsers` | TP | немає перевірки ролі | F3 |
 | 5 | Ручний аналіз | – | `MissingFunctionACHiddenMenus` | TP | контроль лише в UI | F4 |
 | 6 | Ручний аналіз | – | `HijackSessionAuthenticationProvider` | TP | лічильник + час | F6 |
-| 7 | detect-secrets | Secret Keyword | `MissingFunctionAC.java:32–33` | TP | константи статичної солі | F5 |
-| 8 | detect-secrets | JWT / Private Key / High Entropy / Secret Keyword | 59 з 61 знахідок (уроки, тести, `*.adoc`, `*.properties`) | FP | навчальний вміст WebGoat, не реальні секрети | – |
-| 9 | detect-secrets | Secret Keyword | `application-webgoat.properties:14,72` | FP | заглушки конфігурації | – |
+| 7 | gitleaks | `generic-api-key` | `JWTRefreshEndpoint.java:61–62` | TP (навчальна) | захардкоджені ключі підпису JWT уроку, CWE-798; поза профілем «контроль доступу» | – |
+| 8 | gitleaks | `generic-api-key`, `private-key`, `jwt` | `Assignment7.java:34`, `CryptoUtil.java:45`, `robot/goat.robot:116` | FP | навчальні дані вразливих уроків і тестового робота | – |
+| 9 | gitleaks | `generic-api-key` | `jquery-ui*.min.js` | FP | збіг на мінімізованому коді бібліотеки | – |
 
-Сире: 61 знахідка в 44 файлах (`reports/secrets/detect-secrets.json`).
+Сире: 7 знахідок (`reports/gitleaks-all.json` у CI); триаж зафіксовано в `ci/baseline/gitleaks-baseline.json`.
 
 ## Примітки
 
 - SCA (OWASP Dependency-Check) потребує доступу до NVD; виконується в GitHub Actions
-  (`.github/workflows/security.yml`). SBOM сформовано: `reports/sbom/sbom.json` (157 компонентів).
+  (`.github/workflows/security.yml`). SBOM та SCA (osv-scanner) формуються в CI.
   Номери CVE не наводяться без фактичного звіту.
 - Semgrep: після виправлення F1/F2 правило `rgr.idor.pathvariable-no-authz` спрацьовує хибно
   (очікує виклик `hasPermission`, а виправлення використовує `userId.equals(authUserId)`).

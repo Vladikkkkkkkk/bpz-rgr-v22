@@ -3,6 +3,8 @@ include .env
 export
 
 TARGET := target/WebGoat
+VULN_JAR ?= webgoat-2023.8.jar
+FIXED_JAR ?= $(TARGET)/target/webgoat-2023.8.jar
 REPORTS := reports
 
 .PHONY: live-test up down sast sca secrets scan sbom test gate clean
@@ -39,8 +41,8 @@ sbom: $(REPORTS)  ## Згенерувати CycloneDX SBOM
 	        -DoutputFormat=json -DoutputName=../../$(REPORTS)/sbom && \
 	        cp ../../$(REPORTS)/sbom.json ../../sbom/sbom.json || true
 
-test:          ## Регресійні тести виправлень (копіюються у дерево цілі)
-	bash tests/run-regression.sh
+test:          ## Живий регресійний тест (потрібні jar: вихідний і з виправленнями)
+	bash tests/live/ci-live-regression.sh $(VULN_JAR) $(FIXED_JAR)
 
 gate:          ## Критерій проходження конвеєра
 	python3 ci/gate.py --reports $(REPORTS)
