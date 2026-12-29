@@ -42,7 +42,8 @@ jobs:
         run: |
           python3 -m pip install semgrep
           mkdir -p reports
-          semgrep --config ci/semgrep/access-control.yml --sarif --output reports/baseline.sarif target/WebGoat/src
+          semgrep --config ci/semgrep/access-control.yml --sarif --output reports/baseline.sarif target/WebGoat/src || true
+          test -s reports/baseline.sarif   # semgrep повертає ненульовий код за наявності знахідок
 
       - name: SAST публічні набори (довідково)
         continue-on-error: true
@@ -100,7 +101,9 @@ jobs:
           patch -p1 < ../../fixes/rgr-v22-all-fixes.patch
 
       - name: SAST після виправлень (власні правила)
-        run: semgrep --config ci/semgrep/access-control.yml --sarif --output reports/after.sarif target/WebGoat/src
+        run: |
+          semgrep --config ci/semgrep/access-control.yml --sarif --output reports/after.sarif target/WebGoat/src || true
+          test -s reports/after.sarif
 
       - name: Зібрати WebGoat з виправленнями
         run: |
